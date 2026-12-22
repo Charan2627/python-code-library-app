@@ -1,60 +1,66 @@
----
 services:
   db:
-    image: charanmummidi/pyapp:db_image
+    image: charanmummidi/compose:db_image
     deploy:
       replicas: 1
+      restart_policy:
+        condition: on-failure
     ports:
       - "3306:3306"
     networks:
-      - mynetwork
-
-  auth_service:
-    image: charanmummidi/pyapp:auth_image
+    - my_network
+  auth:
+    image: charanmummidi/compose:auth_image
     deploy:
       replicas: 1
+      restart_policy:
+        condition: on-failure
     ports:
       - "5001:5001"
     networks:
-      - mynetwork
+    - my_network
     depends_on:
       - db
-    
-
-  book_service:
-    image: charanmummidi/pyapp:book_image
+  book:
+    image: charanmummidi/compose:book_image
     deploy:
       replicas: 1
+      restart_policy:
+        condition: on-failure
     ports:
       - "5002:5002"
     networks:
-      - mynetwork
+    - my_network
     depends_on:
       - db
-  borrow_service:
-    image: charanmummidi/pyapp:borrow_image
+  borrow:
+    image: charanmummidi/compose:borrow_image
     deploy:
       replicas: 1
+      restart_policy:
+        condition: on-failure
     ports:
       - "5003:5003"
     networks:
-      - mynetwork
+    - my_network
     depends_on:
       - db
-
   frontend:
-    image: charanmummidi/pyapp:frontend
+    image: charanmummidi/compose:frontend
     deploy:
       replicas: 1
+      restart_policy:
+        condition: on-failure
     ports:
       - "5000:5000"
     networks:
-      - mynetwork
+    - my_network
     depends_on:
-      - auth_service
-      - book_service
-      - borrow_service
-
+      - auth
+      - book
+      - borrow
 networks:
-  mynetwork:
-    driver: overlay
+  my_network:
+      driver: overlay
+
+  
